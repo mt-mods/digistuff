@@ -1,0 +1,368 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the digistuff package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: digistuff\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 22:02-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: camera.lua:9 cardreader.lua:50 controller.lua:174 detector.lua:4 gpu.lua:951
+#: ioexpander.lua:131 light.lua:36 memory.lua:9 memory.lua:86 movestone.lua:83
+#: nic.lua:10 noteblock.lua:20 panel.lua:16 piezo.lua:27 piston.lua:52
+#: switches.lua:127 switches.lua:388 timer.lua:9 touchscreen.lua:147
+msgid "Channel"
+msgstr ""
+
+#: camera.lua:10 detector.lua:5
+msgid "Radius"
+msgstr ""
+
+#: camera.lua:11
+msgid "Distance"
+msgstr ""
+
+#: camera.lua:12 detector.lua:6 switches.lua:131 switches.lua:392
+msgid "Save"
+msgstr ""
+
+#: camera.lua:16 detector.lua:10
+msgid "Disable"
+msgstr ""
+
+#: camera.lua:18 detector.lua:12
+msgid "Enable"
+msgstr ""
+
+#: camera.lua:65
+msgid "Digilines Camera"
+msgstr ""
+
+#: cardreader.lua:19
+msgid "Blank Magnetic Card"
+msgstr ""
+
+#: cardreader.lua:32 cardreader.lua:52
+msgid "Ready to Read"
+msgstr ""
+
+#: cardreader.lua:35
+msgid "Magnetic Card (@1)"
+msgstr ""
+
+#: cardreader.lua:45
+msgid "Digilines Magnetic Card Reader/Writer"
+msgstr ""
+
+#: cardreader.lua:92
+msgid "Ready to Write"
+msgstr ""
+
+#: cardreader.lua:99
+msgid "no name"
+msgstr ""
+
+#: channelcopier.lua:4
+msgid "Digilines Channel Copier (sneak-click to copy, click to paste)"
+msgstr ""
+
+#: channelcopier.lua:20
+msgid "Digilines Channel Copier, set to: \"@1\""
+msgstr ""
+
+#: channelcopier.lua:25
+msgid "Digilines channel copier set to \"@1\". Click another node to paste this channel there."
+msgstr ""
+
+#: channelcopier.lua:41
+msgid "Error:"
+msgstr ""
+
+#: channelcopier.lua:43
+msgid "No channel has been set yet. Sneak-click to copy one."
+msgstr ""
+
+#: channelcopier.lua:55
+msgid "Channel of target node is already \"@1\"."
+msgstr ""
+
+#: channelcopier.lua:61
+msgid "Channel of target node changed from \"@1\" to \"@2\"."
+msgstr ""
+
+#: channelcopier.lua:70
+msgid "Channel of target node set to \"@1\"."
+msgstr ""
+
+#: conductors.lua:61
+msgid "Digimese"
+msgstr ""
+
+#: conductors.lua:83
+msgid "Digilines Junction Box"
+msgstr ""
+
+#: conductors.lua:127
+msgid "Digilines Receiver (you hacker you!)"
+msgstr ""
+
+#: conductors.lua:197
+msgid "Vertical Digiline Intermediate Connection"
+msgstr ""
+
+#: conductors.lua:234
+msgid "Vertical Digiline"
+msgstr ""
+
+#: conductors.lua:271
+msgid "Vertical Digiline (middle - you hacker you!)"
+msgstr ""
+
+#: conductors.lua:299
+msgid "Vertical Digiline (top - you hacker you!)"
+msgstr ""
+
+#: conductors.lua:329
+msgid "Insulated Digiline (straight)"
+msgstr ""
+
+#: conductors.lua:374
+msgid "Insulated Digiline (T junction)"
+msgstr ""
+
+#: conductors.lua:421
+msgid "Insulated Digiline (corner)"
+msgstr ""
+
+#: conductors.lua:467
+msgid "Insulated Digiline (four-way junction)"
+msgstr ""
+
+#: controller.lua:4
+msgid "You are now free to move."
+msgstr ""
+
+#: controller.lua:5
+msgid ""
+"Digilines Game Controller Ready\n"
+"(right-click to use)"
+msgstr ""
+
+#: controller.lua:128
+msgid "You are now using a digilines game controller. Right-click the controller again to be released."
+msgstr ""
+
+#: controller.lua:130
+msgid ""
+"Digilines Game Controller\n"
+"In use by: @1"
+msgstr ""
+
+#: controller.lua:142
+msgid "Controller is already occupied by @1"
+msgstr ""
+
+#: controller.lua:150
+msgid "Digilines Game Controller"
+msgstr ""
+
+#: controller.lua:199
+msgid "Digilines Game Controller (programmed state - you hacker you!)"
+msgstr ""
+
+#: detector.lua:40
+msgid "Digilines Player Detector"
+msgstr ""
+
+#: gpu.lua:946
+msgid "Digilines 2D Graphics Processor"
+msgstr ""
+
+#: ioexpander.lua:125
+msgid "Digilines I/O Expander"
+msgstr ""
+
+#: ioexpander.lua:126
+msgid "Digilines I/O Expander (on state @1 - you hacker you!)"
+msgstr ""
+
+#: light.lua:16
+msgid "Digilines Dimmable Light (on state - you hacker you!)"
+msgstr ""
+
+#: light.lua:17
+msgid "Digilines Dimmable Light"
+msgstr ""
+
+#: memory.lua:4
+msgid "Digilines 128Kbit SRAM"
+msgstr ""
+
+#: memory.lua:81
+msgid "Digilines 128Kbit EEPROM"
+msgstr ""
+
+#: memory.lua:116
+msgid "Digilines 128KBit EEPROM (with data)"
+msgstr ""
+
+#: movestone.lua:78
+msgid "Digilines Movestone"
+msgstr ""
+
+#: nic.lua:5
+msgid "Digilines NIC"
+msgstr ""
+
+#: noteblock.lua:15
+msgid "Digilines Noteblock"
+msgstr ""
+
+#: panel.lua:17
+msgid "Set"
+msgstr ""
+
+#: panel.lua:41 panel.lua:138
+msgid "Channel has been set. Waiting for data..."
+msgstr ""
+
+#: panel.lua:45
+msgid "You are not authorized to change the channel of this panel."
+msgstr ""
+
+#: panel.lua:52 panel.lua:59 panel.lua:66 panel.lua:73 panel.lua:80
+#: panel.lua:87
+msgid "You are not authorized to use this panel."
+msgstr ""
+
+#: panel.lua:94
+msgid "This panel has been locked. Access will now be controlled according to area protection."
+msgstr ""
+
+#: panel.lua:99
+msgid "You are not authorized to lock this panel."
+msgstr ""
+
+#: panel.lua:107
+msgid "This panel has been unlocked. It can now be used (but not locked or have the channel changed) by anyone."
+msgstr ""
+
+#: panel.lua:113
+msgid "You are not authorized to unlock this panel."
+msgstr ""
+
+#: panel.lua:119
+msgid "Digilines Control Panel"
+msgstr ""
+
+#: panel.lua:123
+msgid "Please set a channel."
+msgstr ""
+
+#: piezo.lua:23
+msgid "Digilines Piezoelectric Beeper"
+msgstr ""
+
+#: piston.lua:46
+msgid "Digilines Piston"
+msgstr ""
+
+#: piston.lua:96
+msgid "Digilines Piston Extended (you hacker you!)"
+msgstr ""
+
+#: piston.lua:170
+msgid "Digilines Piston Pusher (you hacker you!)"
+msgstr ""
+
+#: sillystuff.lua:21
+msgid "Heatsink (decorative)"
+msgstr ""
+
+#: sillystuff.lua:61
+msgid "Heatsink (decorative, placed on IC - you hacker you!)"
+msgstr ""
+
+#: switches.lua:4
+msgid ""
+"Current setting: @1\n"
+"Left-click to turn down or right-click to turn up"
+msgstr ""
+
+#: switches.lua:121
+msgid "Digilines Button"
+msgstr ""
+
+#: switches.lua:128
+msgid "Message"
+msgstr ""
+
+#: switches.lua:129 switches.lua:391
+msgid "Protected"
+msgstr ""
+
+#: switches.lua:130
+msgid "Manual Light Control"
+msgstr ""
+
+#: switches.lua:145 switches.lua:420
+msgid "Please set a channel!"
+msgstr ""
+
+#: switches.lua:197
+msgid "Digilines Button (off state - you hacker you!)"
+msgstr ""
+
+#: switches.lua:244
+msgid "Digilines Button (off, pushed state - you hacker you!)"
+msgstr ""
+
+#: switches.lua:293
+msgid "Digilines Button (on state - you hacker you!)"
+msgstr ""
+
+#: switches.lua:341
+msgid "Digilines Button (on, pushed state - you hacker you!)"
+msgstr ""
+
+#: switches.lua:380
+msgid "Digilines Wall Knob"
+msgstr ""
+
+#: switches.lua:389
+msgid "Minimum"
+msgstr ""
+
+#: switches.lua:390
+msgid "Maximum"
+msgstr ""
+
+#: switches.lua:416
+msgid "Minimum and maximum must both be numbers, and maximum must be greater than minimum"
+msgstr ""
+
+#: switches.lua:455
+msgid "Digilines Wall Knob (configured state - you hacker you!)"
+msgstr ""
+
+#: timer.lua:4
+msgid "Digilines Timer"
+msgstr ""
+
+#: touchscreen.lua:175
+msgid "You are not authorized to use this screen."
+msgstr ""
+
+#: touchscreen.lua:190
+msgid "Digilines Touchscreen"
+msgstr ""

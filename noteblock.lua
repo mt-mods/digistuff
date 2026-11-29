@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 if not core.get_modpath("mesecons_noteblock") then
 	core.log("warning", "mesecons_noteblock is not installed - digilines noteblock will not be available!")
 	return
@@ -10,12 +12,12 @@ function digistuff.register_nb_sound(name, filename)
 end
 
 core.register_node("digistuff:noteblock", {
-	description = "Digilines Noteblock",
+	description = S("Digilines Noteblock"),
 	groups = { cracky = 3 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	on_destruct = function(pos)
 		local pos_hash = core.hash_node_position(pos)

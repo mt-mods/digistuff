@@ -1,10 +1,12 @@
+local S, FS = digistuff.S, digistuff.FS
+
 core.register_node("digistuff:ram", {
-	description = "Digilines 128Kbit SRAM",
+	description = S("Digilines 128Kbit SRAM"),
 	groups = { cracky = 3, not_blocking_trains = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	tiles = {
 		"digistuff_ram_top.png",
@@ -76,12 +78,12 @@ core.register_node("digistuff:ram", {
 })
 
 core.register_node("digistuff:eeprom", {
-	description = "Digilines 128Kbit EEPROM",
+	description = S("Digilines 128Kbit EEPROM"),
 	groups = { cracky = 3 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	after_place_node = function(pos, _, istack)
 		local meta = core.get_meta(pos)
@@ -111,7 +113,7 @@ core.register_node("digistuff:eeprom", {
 		smeta:set_int("base64", 1)
 		smeta:set_string("channel", meta:get_string("channel"))
 		core.remove_node(pos)
-		smeta:set_string("description", "Digilines 128KBit EEPROM (with data)")
+		smeta:set_string("description", S("Digilines 128KBit EEPROM (with data)"))
 		local inv = core.get_inventory({ type = "player", name = name })
 		if player.is_fake_player or not inv:room_for_item("main", istack) then
 			core.handle_node_drops(pos, { istack }, player)

@@ -1,3 +1,9 @@
+local S, FS = digistuff.S, digistuff.FS
+
+local function knob_infotext(value)
+	return S("Current setting: @1\nLeft-click to turn down or right-click to turn up", tostring(value))
+end
+
 digistuff.button_turnoff = function(pos)
 	local node = core.get_node(pos)
 	local meta = core.get_meta(pos)
@@ -112,12 +118,17 @@ core.register_node("digistuff:button", {
 	_digistuff_channelcopier_fieldname = "channel",
 	groups = { dig_immediate = 2, digiline_receiver = 1 },
 	is_ground_content = false,
-	description = "Digilines Button",
+	description = S("Digilines Button"),
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
 		meta:set_string(
 			"formspec",
-			"size[7.5,3]field[1,0;6,2;channel;Channel;${channel}]field[1,1;6,2;msg;Message;${msg}]checkbox[1,1.75;protected;Protected]checkbox[1,2;mlight;Manual Light Control]button_exit[3,2;3,1;submit;Save]"
+			"size[7.5,3]"
+				.. "field[1,0;6,2;channel;" .. FS("Channel") .. ";${channel}]"
+				.. "field[1,1;6,2;msg;" .. FS("Message") .. ";${msg}]"
+				.. "checkbox[1,1.75;protected;" .. FS("Protected") .. "]"
+				.. "checkbox[1,2;mlight;" .. FS("Manual Light Control") .. "]"
+				.. "button_exit[3,2;3,1;submit;" .. FS("Save") .. "]"
 		)
 	end,
 	after_place_node = digistuff.place_receiver,
@@ -131,7 +142,7 @@ core.register_node("digistuff:button", {
 				meta:set_string("formspec", "")
 				core.swap_node(pos, { name = "digistuff:button_off", param2 = core.get_node(pos).param2 })
 			else
-				core.chat_send_player(sender:get_player_name(), "Please set a channel!")
+				core.chat_send_player(sender:get_player_name(), S("Please set a channel!"))
 			end
 		elseif fields.protected then
 			meta:set_int("protected", fields.protected == "true" and 1 or 0)
@@ -183,7 +194,7 @@ core.register_node("digistuff:button_off", {
 	is_ground_content = false,
 	drop = "digistuff:button",
 	after_destruct = digistuff.remove_receiver,
-	description = "Digilines Button (off state - you hacker you!)",
+	description = S("Digilines Button (off state - you hacker you!)"),
 	on_rightclick = digistuff.button_push,
 	sounds = default and default.node_sound_stone_defaults(),
 })
@@ -230,7 +241,7 @@ core.register_node("digistuff:button_off_pushed", {
 	is_ground_content = false,
 	drop = "digistuff:button",
 	after_destruct = digistuff.remove_receiver,
-	description = "Digilines Button (off, pushed state - you hacker you!)",
+	description = S("Digilines Button (off, pushed state - you hacker you!)"),
 	on_rightclick = digistuff.button_push,
 	sounds = default and default.node_sound_stone_defaults(),
 })
@@ -279,7 +290,7 @@ core.register_node("digistuff:button_on", {
 	drop = "digistuff:button",
 	after_destruct = digistuff.remove_receiver,
 	on_rightclick = digistuff.button_push,
-	description = "Digilines Button (on state - you hacker you!)",
+	description = S("Digilines Button (on state - you hacker you!)"),
 	sounds = default and default.node_sound_stone_defaults(),
 })
 
@@ -327,7 +338,7 @@ core.register_node("digistuff:button_on_pushed", {
 	drop = "digistuff:button",
 	after_destruct = digistuff.remove_receiver,
 	on_rightclick = digistuff.button_push,
-	description = "Digilines Button (on, pushed state - you hacker you!)",
+	description = S("Digilines Button (on, pushed state - you hacker you!)"),
 	sounds = default and default.node_sound_stone_defaults(),
 })
 
@@ -366,14 +377,19 @@ core.register_node("digistuff:wall_knob", {
 	_digistuff_channelcopier_fieldname = "channel",
 	groups = { dig_immediate = 2, digiline_receiver = 1 },
 	is_ground_content = false,
-	description = "Digilines Wall Knob",
+	description = S("Digilines Wall Knob"),
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
 		meta:set_int("min", 0)
 		meta:set_int("max", 14)
 		meta:set_string(
 			"formspec",
-			"size[7.5,3;]field[1,0;6,2;channel;Channel;${channel}]field[1,1;3,2;min;Minimum;${min}]field[4,1;3,2;max;Maximum;${max}]checkbox[1,2;protected;Protected]button_exit[3,2;3,1;submit;Save]"
+			"size[7.5,3;]"
+				.. "field[1,0;6,2;channel;" .. FS("Channel") .. ";${channel}]"
+				.. "field[1,1;3,2;min;" .. FS("Minimum") .. ";${min}]"
+				.. "field[4,1;3,2;max;" .. FS("Maximum") .. ";${max}]"
+				.. "checkbox[1,2;protected;" .. FS("Protected") .. "]"
+				.. "button_exit[3,2;3,1;submit;" .. FS("Save") .. "]"
 		)
 	end,
 	after_place_node = digistuff.place_receiver,
@@ -391,23 +407,17 @@ core.register_node("digistuff:wall_knob", {
 					meta:set_int("min", math.floor(tonumber(fields.min)))
 					meta:set_int("max", math.floor(tonumber(fields.max)))
 					meta:set_int("value", math.floor(tonumber(fields.min)))
-					meta:set_string(
-						"infotext",
-						string.format(
-							"Current setting: %d\nLeft-click to turn down or right-click to turn up",
-							math.floor(tonumber(fields.min))
-						)
-					)
+					meta:set_string("infotext", knob_infotext(math.floor(tonumber(fields.min))))
 					meta:set_string("formspec", "")
 					core.swap_node(pos, { name = "digistuff:wall_knob_configured", param2 = core.get_node(pos).param2 })
 				else
 					core.chat_send_player(
 						sender:get_player_name(),
-						"Minimum and maximum must both be numbers, and maximum must be greater than minimum"
+						S("Minimum and maximum must both be numbers, and maximum must be greater than minimum")
 					)
 				end
 			else
-				core.chat_send_player(sender:get_player_name(), "Please set a channel!")
+				core.chat_send_player(sender:get_player_name(), S("Please set a channel!"))
 			end
 		elseif fields.protected then
 			meta:set_int("protected", fields.protected == "true" and 1 or 0)
@@ -442,7 +452,7 @@ core.register_node("digistuff:wall_knob_configured", {
 	_digistuff_channelcopier_fieldname = "channel",
 	groups = { dig_immediate = 2, digiline_receiver = 1, not_in_creative_inventory = 1 },
 	is_ground_content = false,
-	description = "Digilines Wall Knob (configured state - you hacker you!)",
+	description = S("Digilines Wall Knob (configured state - you hacker you!)"),
 	drop = "digistuff:wall_knob",
 	after_place_node = digistuff.place_receiver,
 	after_destruct = digistuff.remove_receiver,
@@ -454,13 +464,7 @@ core.register_node("digistuff:wall_knob_configured", {
 		local full = player:get_player_control().aux1
 		value = full and max or math.min(max, value + 1)
 		meta:set_int("value", value)
-		meta:set_string(
-			"infotext",
-			string.format(
-				"Current setting: %d\nLeft-click to turn down or right-click to turn up",
-				math.floor(tonumber(value))
-			)
-		)
+		meta:set_string("infotext", knob_infotext(value))
 		digilines.receptor_send(pos, digistuff.button_get_rules(node), meta:get_string("channel"), value)
 	end,
 	on_punch = function(pos, node, player)
@@ -471,13 +475,7 @@ core.register_node("digistuff:wall_knob_configured", {
 		local full = player:get_player_control().aux1
 		value = full and min or math.max(min, value - 1)
 		meta:set_int("value", value)
-		meta:set_string(
-			"infotext",
-			string.format(
-				"Current setting: %d\nLeft-click to turn down or right-click to turn up",
-				math.floor(tonumber(value))
-			)
-		)
+		meta:set_string("infotext", knob_infotext(value))
 		digilines.receptor_send(pos, digistuff.button_get_rules(node), meta:get_string("channel"), value)
 	end,
 	sounds = default and default.node_sound_stone_defaults(),

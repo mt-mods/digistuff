@@ -1,5 +1,7 @@
+local S = digistuff.S
+
 core.register_tool("digistuff:channelcopier", {
-	description = "Digilines Channel Copier (sneak-click to copy, click to paste)",
+	description = S("Digilines Channel Copier (sneak-click to copy, click to paste)"),
 	inventory_image = "digistuff_channelcopier.png",
 	on_use = function(itemstack, player, pointed)
 		if not (pointed and pointed.under) then return itemstack end
@@ -15,13 +17,14 @@ core.register_tool("digistuff:channelcopier", {
 				if type(channel) == "string" then
 					local stackmeta = itemstack:get_meta()
 					stackmeta:set_string("channel", channel)
-					stackmeta:set_string("description", 'Digilines Channel Copier, set to: "' .. channel .. '"')
+					stackmeta:set_string("description", S('Digilines Channel Copier, set to: "@1"', channel))
 					if player and player:get_player_name() then
 						core.chat_send_player(
 							player:get_player_name(),
-							'Digilines channel copier set to "'
-								.. core.colorize("#00FFFF", channel)
-								.. '". Click another node to paste this channel there.'
+							S(
+								'Digilines channel copier set to "@1". Click another node to paste this channel there.',
+								core.colorize("#00FFFF", channel)
+							)
 						)
 					end
 				end
@@ -35,8 +38,9 @@ core.register_tool("digistuff:channelcopier", {
 					if type(channel) ~= "string" then
 						core.chat_send_player(
 							name,
-							core.colorize("#FF5555", "Error:")
-								.. " No channel has been set yet. Sneak-click to copy one."
+							core.colorize("#FF5555", S("Error:"))
+								.. " "
+								.. S("No channel has been set yet. Sneak-click to copy one.")
 						)
 						return itemstack
 					end
@@ -48,13 +52,13 @@ core.register_tool("digistuff:channelcopier", {
 						if channel == oldchannel then
 							core.chat_send_player(
 								name,
-								'Channel of target node is already "' .. core.colorize("#00FFFF", oldchannel) .. '".'
+								S('Channel of target node is already "@1".', core.colorize("#00FFFF", oldchannel))
 							)
 						else
 							core.chat_send_player(
 								name,
-								string.format(
-									'Channel of target node changed from "%s" to "%s".',
+								S(
+									'Channel of target node changed from "@1" to "@2".',
 									core.colorize("#00FFFF", oldchannel),
 									core.colorize("#00FFFF", channel)
 								)
@@ -63,7 +67,7 @@ core.register_tool("digistuff:channelcopier", {
 					else
 						core.chat_send_player(
 							name,
-							'Channel of target node set to "' .. core.colorize("#00FFFF", channel) .. '".'
+							S('Channel of target node set to "@1".', core.colorize("#00FFFF", channel))
 						)
 					end
 					if type(core.registered_nodes[node.name]._digistuff_channelcopier_onset) == "function" then

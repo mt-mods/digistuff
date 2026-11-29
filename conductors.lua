@@ -1,3 +1,5 @@
+local S = digistuff.S
+
 digistuff.remove_receiver = function(pos, node)
 	local dir = core.facedir_to_dir(node.param2)
 	local rpos = vector.add(pos, vector.multiply(dir, 2))
@@ -56,7 +58,7 @@ digilines.update_autoconnect = function(pos, secondcall)
 end
 
 core.register_node("digistuff:digimese", {
-	description = "Digimese",
+	description = S("Digimese"),
 	tiles = { "digistuff_digimese.png" },
 	paramtype = "light",
 	light_source = 3,
@@ -78,7 +80,7 @@ core.register_node("digistuff:digimese", {
 })
 
 core.register_node("digistuff:junctionbox", {
-	description = "Digilines Junction Box",
+	description = S("Digilines Junction Box"),
 	tiles = { "digistuff_junctionbox.png" },
 	paramtype = "light",
 	paramtype2 = "facedir",
@@ -122,7 +124,7 @@ digistuff.receiver_get_rules = function(node)
 end
 
 core.register_node("digistuff:receiver", {
-	description = "Digilines Receiver (you hacker you!)",
+	description = S("Digilines Receiver (you hacker you!)"),
 	tiles = { "digistuff_digiline_full.png" },
 	paramtype = "light",
 	groups = { dig_immediate = 3, not_in_creative_inventory = 1 },
@@ -192,7 +194,7 @@ digistuff.vertical_remove = function(pos)
 end
 
 core.register_node("digistuff:vertical_tap", {
-	description = "Vertical Digiline Intermediate Connection",
+	description = S("Vertical Digiline Intermediate Connection"),
 	tiles = { "digistuff_digiline_full.png" },
 	paramtype = "light",
 	groups = { dig_immediate = 3, vertical_digiline = 1, not_blocking_trains = 1 },
@@ -229,7 +231,7 @@ core.register_node("digistuff:vertical_tap", {
 })
 
 core.register_node("digistuff:vertical_bottom", {
-	description = "Vertical Digiline",
+	description = S("Vertical Digiline"),
 	tiles = { "digistuff_digiline_full.png" },
 	paramtype = "light",
 	groups = { dig_immediate = 3, vertical_digiline = 1, not_blocking_trains = 1 },
@@ -266,7 +268,7 @@ core.register_node("digistuff:vertical_bottom", {
 })
 
 core.register_node("digistuff:vertical_middle", {
-	description = "Vertical Digiline (middle - you hacker you!)",
+	description = S("Vertical Digiline (middle - you hacker you!)"),
 	tiles = { "digistuff_digiline_full.png" },
 	paramtype = "light",
 	groups = { dig_immediate = 3, not_in_creative_inventory = 1, vertical_digiline = 1, not_blocking_trains = 1 },
@@ -294,7 +296,7 @@ core.register_node("digistuff:vertical_middle", {
 })
 
 core.register_node("digistuff:vertical_top", {
-	description = "Vertical Digiline (top - you hacker you!)",
+	description = S("Vertical Digiline (top - you hacker you!)"),
 	tiles = { "digistuff_digiline_full.png" },
 	paramtype = "light",
 	groups = { dig_immediate = 3, not_in_creative_inventory = 1, vertical_digiline = 1, not_blocking_trains = 1 },
@@ -324,7 +326,7 @@ core.register_node("digistuff:vertical_top", {
 })
 
 core.register_node("digistuff:insulated_straight", {
-	description = "Insulated Digiline (straight)",
+	description = S("Insulated Digiline (straight)"),
 	tiles = {
 		"digistuff_insulated_full.png",
 		"digistuff_insulated_full.png",
@@ -369,7 +371,7 @@ core.register_node("digistuff:insulated_straight", {
 })
 
 core.register_node("digistuff:insulated_tjunction", {
-	description = "Insulated Digiline (T junction)",
+	description = S("Insulated Digiline (T junction)"),
 	tiles = {
 		"digistuff_insulated_full.png",
 		"digistuff_insulated_full.png",
@@ -416,7 +418,7 @@ core.register_node("digistuff:insulated_tjunction", {
 })
 
 core.register_node("digistuff:insulated_corner", {
-	description = "Insulated Digiline (corner)",
+	description = S("Insulated Digiline (corner)"),
 	tiles = {
 		"digistuff_insulated_full.png",
 		"digistuff_insulated_full.png",
@@ -462,7 +464,7 @@ core.register_node("digistuff:insulated_corner", {
 })
 
 core.register_node("digistuff:insulated_fourway", {
-	description = "Insulated Digiline (four-way junction)",
+	description = S("Insulated Digiline (four-way junction)"),
 	tiles = {
 		"digistuff_insulated_full.png",
 		"digistuff_insulated_full.png",

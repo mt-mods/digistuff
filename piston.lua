@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 if not core.get_modpath("mesecons_mvps") then
 	core.log("error", "mesecons_mvps is not installed - digilines piston will not be available!")
 	return
@@ -41,13 +43,13 @@ local function retract(pos, node, max_pull, allsticky, sound)
 end
 
 core.register_node("digistuff:piston", {
-	description = "Digilines Piston",
+	description = S("Digilines Piston"),
 	groups = { cracky = 3 },
 	is_ground_content = false,
 	paramtype2 = "facedir",
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	after_place_node = mesecon.mvps_set_owner,
 	tiles = {
@@ -91,7 +93,7 @@ core.register_node("digistuff:piston", {
 })
 
 core.register_node("digistuff:piston_ext", {
-	description = "Digilines Piston Extended (you hacker you!)",
+	description = S("Digilines Piston Extended (you hacker you!)"),
 	groups = { cracky = 3, not_in_creative_inventory = 1 },
 	is_ground_content = false,
 	paramtype2 = "facedir",
@@ -165,7 +167,7 @@ core.register_node("digistuff:piston_ext", {
 })
 
 core.register_node("digistuff:piston_pusher", {
-	description = "Digilines Piston Pusher (you hacker you!)",
+	description = S("Digilines Piston Pusher (you hacker you!)"),
 	groups = { not_in_creative_inventory = 1 },
 	is_ground_content = false,
 	paramtype = "light",

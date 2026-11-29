@@ -1,3 +1,5 @@
+local S = digistuff.S
+
 local heatsinkable_nodes = {
 	["digistuff:nic"] = true,
 	["digistuff:gpu"] = true,
@@ -16,7 +18,7 @@ for i = 0, 15, 1 do
 end
 
 core.register_node("digistuff:heatsink", {
-	description = "Heatsink (decorative)",
+	description = S("Heatsink (decorative)"),
 	groups = { cracky = 3, not_blocking_trains = 1 },
 	is_ground_content = false,
 	tiles = {
@@ -56,7 +58,7 @@ core.register_node("digistuff:heatsink", {
 
 core.register_node("digistuff:heatsink_onic", {
 	drop = "digistuff:heatsink",
-	description = "Heatsink (decorative, placed on IC - you hacker you!)",
+	description = S("Heatsink (decorative, placed on IC - you hacker you!)"),
 	groups = { cracky = 3, not_in_creative_inventory = 1, not_blocking_trains = 1 },
 	is_ground_content = false,
 	tiles = {
