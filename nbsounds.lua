@@ -52,22 +52,22 @@ local valid_sounds = {
 local mod_sounds = {
 	pbj_pup = {
 		pbj_pup_barks = "pbj_pup_barks",
-		pbj_pup_howl = "pbj_pup_howl"
+		pbj_pup_howl = "pbj_pup_howl",
 	},
 	anvil = {
-		anvil_clang = "anvil_clang"
+		anvil_clang = "anvil_clang",
 	},
 	bees = {
-		bees = "bees"
+		bees = "bees",
 	},
 	bobblocks = {
 		bobblocks_glass_block = "bobblocks_glassblock",
 		bobblocks_health = "bobblocks_health",
 		bobblocks_trap = "bobblocks_trap_fall",
-		bobblocks_trap_large = "bobblocks_trap_fall_major"
+		bobblocks_trap_large = "bobblocks_trap_fall_major",
 	},
 	fake_fire = {
-		fake_fire_extinguish = "fire_extinguish"
+		fake_fire_extinguish = "fire_extinguish",
 	},
 	homedecor_doors_and_gates = {
 		homedecor_book_close = "homedecor_book_close",
@@ -93,11 +93,11 @@ local mod_sounds = {
 		homedecor_trash = "homedecor_trash_all",
 	},
 	infrastructure = {
-		infrastructure_emergency_phone = "infrastructure_emergency_phone"
+		infrastructure_emergency_phone = "infrastructure_emergency_phone",
 	},
 	item_tweaks = {
 		item_drop = "item_drop",
-		item_pickup = "item_drop_pickup"
+		item_pickup = "item_drop_pickup",
 	},
 	mesecons_button = {
 		mesecons_button_push = "mesecons_button_push",
@@ -105,10 +105,10 @@ local mod_sounds = {
 	},
 	mesecons_pistons = {
 		mesecons_piston_extend = "piston_extend",
-		mesecons_piston_retract = "piston_retract"
+		mesecons_piston_retract = "piston_retract",
 	},
 	mesecons_walllever = {
-		mesecons_lever = "mesecons_lever"
+		mesecons_lever = "mesecons_lever",
 	},
 	technic = {
 		technic_chainsaw = "chainsaw",
@@ -117,10 +117,10 @@ local mod_sounds = {
 		technic_laser_mk2 = "technic_laser_mk2",
 		technic_laser_mk3 = "technic_laser_mk3",
 		technic_prospector_hit = "technic_prospector_hit",
-		technic_prospector_miss = "technic_prospector_miss"
+		technic_prospector_miss = "technic_prospector_miss",
 	},
 	teleport_request = {
-		teleport_request_accept = "whoosh"
+		teleport_request_accept = "whoosh",
 	},
 	unified_inventory = {
 		unified_inventory_day = "birds",
@@ -132,10 +132,10 @@ local mod_sounds = {
 		unified_inventory_turn_page_2 = "paperflip2",
 		unified_inventory_home = "teleport",
 		unified_inventory_trash = "trash",
-		unified_inventory_clear = "trash_all"
+		unified_inventory_clear = "trash_all",
 	},
 	carts = {
-		carts_cart_moving = "carts_cart_moving"
+		carts_cart_moving = "carts_cart_moving",
 	},
 	default = {
 		default_break_glass = "default_break_glass",
@@ -165,7 +165,7 @@ local mod_sounds = {
 		default_snow_footstep = "default_snow_footstep",
 		default_tool_breaks = "default_tool_breaks",
 		default_water_footstep = "default_water_footstep",
-		default_wood_footstep = "default_wood_footstep"
+		default_wood_footstep = "default_wood_footstep",
 	},
 	doors = {
 		doors_door_open = "doors_door_open",
@@ -176,12 +176,12 @@ local mod_sounds = {
 		doors_glass_door_close = "doors_glass_door_close",
 		doors_steel_door_open = "doors_steel_door_open",
 		doors_steel_door_close = "doors_steel_door_close",
-	}
+	},
 }
 
-for mod,sounds in pairs(mod_sounds) do
-	if minetest.get_modpath(mod) then
-		for name,file in pairs(sounds) do
+for mod, sounds in pairs(mod_sounds) do
+	if core.get_modpath(mod) then
+		for name, file in pairs(sounds) do
 			valid_sounds[name] = file
 		end
 	end
