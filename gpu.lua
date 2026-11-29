@@ -192,10 +192,15 @@ end
 -- To avoid doing tonumber(x, 16) which is slow under luaJIT (not like its slower than PUC lua, but that its not as fast as it could be)
 -- Only use this function when you have to get a color multiple times from the same pixel, from the same buffer
 local function unpack_color_with_cache(cache, buffer, x, y)
-	local current_color_number = cache[y][x]
+	local cache_row = cache[y]
+	if cache_row == nil then
+		cache_row = {}
+		cache[y] = cache_row
+	end
+	local current_color_number = cache_row[x]
 	if current_color_number == nil then
-		cache[y][x] = tonumber(buffer[y][x], 16)
-		current_color_number = cache[y][x]
+		current_color_number = tonumber(buffer[y][x], 16)
+		cache_row[x] = current_color_number
 	end
 	return bit_band(bit_rshift(current_color_number, 16), 0xff),
 		bit_band(bit_rshift(current_color_number, 8), 0xff),
@@ -416,7 +421,7 @@ local function bilinear_interpolation(buffer, cache, x, y)
 	local x2, y2 = math.ceil(x), math.ceil(y)
 	if not (buffer[y2] and buffer[y1]) then return end
 	if x1 <= 0 or y1 <= 0 then return end
-	if x1 == x2 and y1 == y2 then return buffer[y1][y2] end
+	if x1 == x2 and y1 == y2 then return buffer[y1][x1] end
 
 	local q11, q12, q21, q22 =
 		buffer[y1][x1], --
@@ -430,8 +435,8 @@ local function bilinear_interpolation(buffer, cache, x, y)
 
 	-- i don't want tables as i fear the performance of them might be horrible
 	local q11_r, q11_g, q11_b = unpack_color_with_cache(cache, buffer, x1, y1)
-	local q12_r, q12_g, q12_b = unpack_color_with_cache(cache, buffer, x2, y1)
-	local q21_r, q21_g, q21_b = unpack_color_with_cache(cache, buffer, x1, y2)
+	local q12_r, q12_g, q12_b = unpack_color_with_cache(cache, buffer, x1, y2)
+	local q21_r, q21_g, q21_b = unpack_color_with_cache(cache, buffer, x2, y1)
 	local q22_r, q22_g, q22_b = unpack_color_with_cache(cache, buffer, x2, y2)
 
 	local red, green, blue
@@ -900,11 +905,10 @@ local function runcommand(pos, meta, command)
 		if type(center_x) ~= "number" then return end
 
 		local changed_buffer = {} -- not a buffer as it doesnt have xsize, ysize
-		local cache = {}
+		local cache = {} -- rows are created lazily, sampled pixels can be outside of y1..y2
 
 		for y = y1, y2 do
 			changed_buffer[y] = {}
-			cache[y] = {}
 		end
 
 		for y = y1, y2 do
