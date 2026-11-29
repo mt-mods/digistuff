@@ -1,10 +1,12 @@
+local S, FS = digistuff.S, digistuff.FS
+
 core.register_node("digistuff:timer", {
-	description = "Digilines Timer",
+	description = S("Digilines Timer"),
 	groups = { cracky = 3, not_blocking_trains = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	tiles = {
 		"digistuff_timer_top.png",

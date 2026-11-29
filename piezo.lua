@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 digistuff.sounds_playing = {}
 
 local function stop_sounds(pos_hash)
@@ -18,11 +20,11 @@ local function play_sound(pos, pos_hash, sound, loop)
 end
 
 core.register_node("digistuff:piezo", {
-	description = "Digilines Piezoelectric Beeper",
+	description = S("Digilines Piezoelectric Beeper"),
 	groups = { cracky = 3 },
 	is_ground_content = false,
 	on_construct = function(pos)
-		core.get_meta(pos):set_string("formspec", "field[channel;Channel;${channel}")
+		core.get_meta(pos):set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	on_destruct = function(pos)
 		stop_sounds(core.hash_node_position(pos))

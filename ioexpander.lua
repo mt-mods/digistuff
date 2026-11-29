@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 local explode_port_states = function(state)
 	local port = {}
 	port.a = state % 2 == 1
@@ -120,13 +122,13 @@ for i = 0, 15, 1 do
 	if not offstate then groups.not_in_creative_inventory = 1 end
 
 	core.register_node("digistuff:ioexpander_" .. i, {
-		description = offstate and "Digilines I/O Expander"
-			or string.format("Digilines I/O Expander (on state %X - you hacker you!)", i),
+		description = offstate and S("Digilines I/O Expander")
+			or S("Digilines I/O Expander (on state @1 - you hacker you!)", string.format("%X", i)),
 		groups = groups,
 		is_ground_content = false,
 		on_construct = function(pos)
 			local meta = core.get_meta(pos)
-			meta:set_string("formspec", "field[channel;Channel;${channel}")
+			meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 			meta:set_int("aon", 0)
 			meta:set_int("bon", 0)
 			meta:set_int("con", 0)

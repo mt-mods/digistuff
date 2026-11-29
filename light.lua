@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 local groups_base = {
 	cracky = 1,
 	not_blocking_trains = 1,
@@ -11,7 +13,8 @@ for i = 0, 14, 1 do
 
 	core.register_node("digistuff:light_" .. i, {
 		drop = "digistuff:light_0",
-		description = "Digilines Dimmable Light" .. (i > 0 and " (on state - you hacker you!)" or ""),
+		description = i > 0 and S("Digilines Dimmable Light (on state - you hacker you!)")
+			or S("Digilines Dimmable Light"),
 		tiles = { "digistuff_light.png" },
 		paramtype = "light",
 		paramtype2 = "facedir",
@@ -30,7 +33,7 @@ for i = 0, 14, 1 do
 		sounds = default and default.node_sound_glass_defaults(),
 		on_construct = function(pos)
 			local meta = core.get_meta(pos)
-			meta:set_string("formspec", "field[channel;Channel;${channel}")
+			meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 		end,
 		on_receive_fields = function(pos, _formname, fields, sender)
 			local name = sender:get_player_name()

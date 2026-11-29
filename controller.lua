@@ -125,7 +125,7 @@ local function trap_player(pos, player)
 	player:set_attach(entity, "", vector.zero(), vector.new(0, player:get_look_horizontal() * FR2D, 0))
 	core.chat_send_player(
 		name,
-		S("You are now using a digilines game controller. " .. "Right-click the controller again to be released.")
+		S("You are now using a digilines game controller. Right-click the controller again to be released.")
 	)
 	core.get_meta(pos):set_string("infotext", S("Digilines Game Controller\nIn use by: @1", name))
 	process_inputs(pos)
@@ -196,7 +196,7 @@ core.register_node("digistuff:controller", {
 })
 
 core.register_node("digistuff:controller_programmed", {
-	description = "Digilines Game Controller (programmed state - you hacker you!)",
+	description = S("Digilines Game Controller (programmed state - you hacker you!)"),
 	drop = "digistuff:controller",
 	tiles = {
 		"digistuff_controller_top.png",

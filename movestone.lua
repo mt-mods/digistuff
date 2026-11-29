@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 if not core.get_modpath("mesecons_mvps") then
 	core.log("warning", "mesecons_mvps is not installed - digilines movestone will not be available")
 	return
@@ -73,12 +75,12 @@ local rules = {
 }
 
 core.register_node("digistuff:movestone", {
-	description = "Digilines Movestone",
+	description = S("Digilines Movestone"),
 	groups = { cracky = 3 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 		local initialstate = {
 			targetx = pos.x,
 			targety = pos.y,

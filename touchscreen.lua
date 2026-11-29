@@ -1,3 +1,5 @@
+local S, FS = digistuff.S, digistuff.FS
+
 local formspec_elements = dofile(core.get_modpath("digistuff") .. "/formspec_elements.lua")
 
 local formspec_version = 6
@@ -142,7 +144,7 @@ end
 local function update_formspec(_pos, meta, data)
 	data = data or get_data(meta)
 	if not meta:get("init") then
-		meta:set_string("formspec", "field[channel;Channel;]")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";]")
 	elseif not data then
 		meta:set_string("formspec", "size[10,8]")
 	else
@@ -170,7 +172,7 @@ local function on_receive_fields(pos, _, fields, player)
 	local meta = core.get_meta(pos)
 	local name = player:get_player_name()
 	if meta:get_int("locked") == 1 and core.is_protected(pos, name) then
-		core.chat_send_player(name, "You are not authorized to use this screen.")
+		core.chat_send_player(name, S("You are not authorized to use this screen."))
 		return
 	end
 	if not meta:get("init") and fields.channel then
@@ -185,7 +187,7 @@ local function on_receive_fields(pos, _, fields, player)
 end
 
 core.register_node("digistuff:touchscreen", {
-	description = "Digilines Touchscreen",
+	description = S("Digilines Touchscreen"),
 	groups = { cracky = 3, not_blocking_trains = 1 },
 	is_ground_content = false,
 	tiles = {

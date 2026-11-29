@@ -1,13 +1,21 @@
+local S, FS = digistuff.S, digistuff.FS
+
 local formspec = "size[8,4]"
-	.. "field[1.3,1;6,1;channel;Channel;${channel}]"
-	.. "field[1.3,2;6,1.3;radius;Radius;${radius}]"
-	.. "button_exit[4,3;3,1;submit;Save]"
+	.. "field[1.3,1;6,1;channel;"
+	.. FS("Channel")
+	.. ";${channel}]"
+	.. "field[1.3,2;6,1.3;radius;"
+	.. FS("Radius")
+	.. ";${radius}]"
+	.. "button_exit[4,3;3,1;submit;"
+	.. FS("Save")
+	.. "]"
 
 local function get_formspec(enabled)
 	if enabled then
-		return formspec .. "button[1,3;3,1;disable;Disable]"
+		return formspec .. "button[1,3;3,1;disable;" .. FS("Disable") .. "]"
 	else
-		return formspec .. "button[1,3;3,1;enable;Enable]"
+		return formspec .. "button[1,3;3,1;enable;" .. FS("Enable") .. "]"
 	end
 end
 
@@ -35,7 +43,7 @@ local function show_area(pos, _node, player)
 end
 
 core.register_node("digistuff:detector", {
-	description = "Digilines Player Detector",
+	description = S("Digilines Player Detector"),
 	tiles = {
 		"digistuff_digidetector.png",
 	},
