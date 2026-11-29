@@ -124,11 +124,21 @@ core.register_node("digistuff:button", {
 		meta:set_string(
 			"formspec",
 			"size[7.5,3]"
-				.. "field[1,0;6,2;channel;" .. FS("Channel") .. ";${channel}]"
-				.. "field[1,1;6,2;msg;" .. FS("Message") .. ";${msg}]"
-				.. "checkbox[1,1.75;protected;" .. FS("Protected") .. "]"
-				.. "checkbox[1,2;mlight;" .. FS("Manual Light Control") .. "]"
-				.. "button_exit[3,2;3,1;submit;" .. FS("Save") .. "]"
+				.. "field[1,0;6,2;channel;"
+				.. FS("Channel")
+				.. ";${channel}]"
+				.. "field[1,1;6,2;msg;"
+				.. FS("Message")
+				.. ";${msg}]"
+				.. "checkbox[1,1.75;protected;"
+				.. FS("Protected")
+				.. "]"
+				.. "checkbox[1,2;mlight;"
+				.. FS("Manual Light Control")
+				.. "]"
+				.. "button_exit[3,2;3,1;submit;"
+				.. FS("Save")
+				.. "]"
 		)
 	end,
 	after_place_node = digistuff.place_receiver,
@@ -385,11 +395,21 @@ core.register_node("digistuff:wall_knob", {
 		meta:set_string(
 			"formspec",
 			"size[7.5,3;]"
-				.. "field[1,0;6,2;channel;" .. FS("Channel") .. ";${channel}]"
-				.. "field[1,1;3,2;min;" .. FS("Minimum") .. ";${min}]"
-				.. "field[4,1;3,2;max;" .. FS("Maximum") .. ";${max}]"
-				.. "checkbox[1,2;protected;" .. FS("Protected") .. "]"
-				.. "button_exit[3,2;3,1;submit;" .. FS("Save") .. "]"
+				.. "field[1,0;6,2;channel;"
+				.. FS("Channel")
+				.. ";${channel}]"
+				.. "field[1,1;3,2;min;"
+				.. FS("Minimum")
+				.. ";${min}]"
+				.. "field[4,1;3,2;max;"
+				.. FS("Maximum")
+				.. ";${max}]"
+				.. "checkbox[1,2;protected;"
+				.. FS("Protected")
+				.. "]"
+				.. "button_exit[3,2;3,1;submit;"
+				.. FS("Save")
+				.. "]"
 		)
 	end,
 	after_place_node = digistuff.place_receiver,

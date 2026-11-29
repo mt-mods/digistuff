@@ -1,9 +1,15 @@
 local S, FS = digistuff.S, digistuff.FS
 
 local formspec = "size[8,4]"
-	.. "field[1.3,1;6,1;channel;" .. FS("Channel") .. ";${channel}]"
-	.. "field[1.3,2;6,1.3;radius;" .. FS("Radius") .. ";${radius}]"
-	.. "button_exit[4,3;3,1;submit;" .. FS("Save") .. "]"
+	.. "field[1.3,1;6,1;channel;"
+	.. FS("Channel")
+	.. ";${channel}]"
+	.. "field[1.3,2;6,1.3;radius;"
+	.. FS("Radius")
+	.. ";${radius}]"
+	.. "button_exit[4,3;3,1;submit;"
+	.. FS("Save")
+	.. "]"
 
 local function get_formspec(enabled)
 	if enabled then

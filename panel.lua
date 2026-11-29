@@ -13,8 +13,12 @@ digistuff.update_panel_formspec = function(pos, dispstr)
 		.. "image_button[2,5.5;1,1;digistuff_adwaita_go-down.png;down;]"
 		.. "image_button[1,6.5;1,1;digistuff_adwaita_edit-undo.png;back;]"
 		.. "image_button[3,6.5;1,1;digistuff_adwaita_emblem-default.png;enter;]"
-		.. "field[6,5.75;2,1;channel;" .. FS("Channel") .. ";${channel}]"
-		.. "button[8,5.5;1,1;savechan;" .. FS("Set") .. "]"
+		.. "field[6,5.75;2,1;channel;"
+		.. FS("Channel")
+		.. ";${channel}]"
+		.. "button[8,5.5;1,1;savechan;"
+		.. FS("Set")
+		.. "]"
 	fs = fs:format(core.colorize("#000000", core.formspec_escape(dispstr):gsub("|", "\n")))
 	meta:set_string("formspec", fs)
 	meta:set_string("text", dispstr)

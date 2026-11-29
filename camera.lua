@@ -6,10 +6,18 @@ local rules = table.copy(digilines.rules.default)
 table.insert(rules, vector.new(0, -1, 0))
 
 local formspec = "size[8,4]"
-	.. "field[1.3,1;6,1;channel;" .. FS("Channel") .. ";${channel}]"
-	.. "field[1.3,2;3,1.3;radius;" .. FS("Radius") .. ";${radius}]"
-	.. "field[4.3,2;3,1.3;distance;" .. FS("Distance") .. ";${distance}]"
-	.. "button_exit[4,3;3,1;submit;" .. FS("Save") .. "]"
+	.. "field[1.3,1;6,1;channel;"
+	.. FS("Channel")
+	.. ";${channel}]"
+	.. "field[1.3,2;3,1.3;radius;"
+	.. FS("Radius")
+	.. ";${radius}]"
+	.. "field[4.3,2;3,1.3;distance;"
+	.. FS("Distance")
+	.. ";${distance}]"
+	.. "button_exit[4,3;3,1;submit;"
+	.. FS("Save")
+	.. "]"
 
 local function get_formspec(enabled)
 	if enabled then
