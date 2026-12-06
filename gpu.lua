@@ -944,7 +944,7 @@ end
 
 core.register_node("digistuff:gpu", {
 	description = S("Digilines 2D Graphics Processor"),
-	groups = { cracky = 3, not_blocking_trains = 1 },
+	groups = { cracky = 3, not_blocking_trains = 1, heatsinkable = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)

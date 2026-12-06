@@ -2,7 +2,7 @@ local S, FS = digistuff.S, digistuff.FS
 
 core.register_node("digistuff:ram", {
 	description = S("Digilines 128Kbit SRAM"),
-	groups = { cracky = 3, not_blocking_trains = 1 },
+	groups = { cracky = 3, not_blocking_trains = 1, heatsinkable = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
@@ -79,7 +79,7 @@ core.register_node("digistuff:ram", {
 
 core.register_node("digistuff:eeprom", {
 	description = S("Digilines 128Kbit EEPROM"),
-	groups = { cracky = 3 },
+	groups = { cracky = 3, heatsinkable = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)

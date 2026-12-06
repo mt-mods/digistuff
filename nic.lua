@@ -3,7 +3,7 @@ local S, FS = digistuff.S, digistuff.FS
 local http = ...
 core.register_node("digistuff:nic", {
 	description = S("Digilines NIC"),
-	groups = { cracky = 3, not_blocking_trains = 1 },
+	groups = { cracky = 3, not_blocking_trains = 1, heatsinkable = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
