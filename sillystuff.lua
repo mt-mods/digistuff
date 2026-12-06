@@ -13,7 +13,7 @@ for i = 0, 15, 1 do
 			local groups = table.copy(def.groups)
 			groups.heatsinkable = 1
 			core.override_item(name, {
-				groups = groups
+				groups = groups,
 			})
 		end
 	end
@@ -24,7 +24,7 @@ for i = 0, 15, 1 do
 			local groups = table.copy(def.groups)
 			groups.heatsinkable = 1
 			core.override_item(name, {
-				groups = groups
+				groups = groups,
 			})
 		end
 	end
