@@ -1,0 +1,17 @@
+[linter]
+# globals of mods whose names differ from the mod name
+globals = ["mesecon", "QoS"]
+
+[linter.config]
+# one line `if x then y end` is allowed, matching `collapse_simple_statement` below
+multiple_statements = { one_line_if = "allow" }
+
+[formatter]
+column_width = 120
+line_endings = "Unix"
+indent_type = "Tabs"
+collapse_simple_statement = "ConditionalOnly"
+
+[files]
+# mineunit tests
+includes = ["**", "!spec/**"]

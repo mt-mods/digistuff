@@ -1,5 +1,8 @@
 name: luacheck
-on: [push, pull_request]
+on:
+  push:
+    branches: [master]
+  pull_request:
 jobs:
   luacheck:
     runs-on: ubuntu-latest

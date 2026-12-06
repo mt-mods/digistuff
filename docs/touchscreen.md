@@ -249,11 +249,14 @@ digiline_send("touchscreen", {
 	H = 2,
 	name = "model",
 	mesh = "character.b3d",
-	textures = {character.png},
+	textures = {"character.png"},
 	rotation_x = 0,
 	rotation_y = 0,
 	continuous = false,
 	mouse_control = true,
+	frame_start = 0,
+	frame_end = 0,
+	animation_speed = 0,
 })
 ```
 

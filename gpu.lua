@@ -1,4 +1,6 @@
-local font = dofile(minetest.get_modpath("digistuff") .. "/gpu-font.lua")
+local S, FS = digistuff.S, digistuff.FS
+
+local font = dofile(core.get_modpath("digistuff") .. "/gpu-font.lua")
 local MAX_BUFFERS = 8
 local MAX_SIZE = 64
 local MAX_COMMANDS = 32
@@ -192,10 +194,15 @@ end
 -- To avoid doing tonumber(x, 16) which is slow under luaJIT (not like its slower than PUC lua, but that its not as fast as it could be)
 -- Only use this function when you have to get a color multiple times from the same pixel, from the same buffer
 local function unpack_color_with_cache(cache, buffer, x, y)
-	local current_color_number = cache[y][x]
+	local cache_row = cache[y]
+	if cache_row == nil then
+		cache_row = {}
+		cache[y] = cache_row
+	end
+	local current_color_number = cache_row[x]
 	if current_color_number == nil then
-		cache[y][x] = tonumber(buffer[y][x], 16)
-		current_color_number = cache[y][x]
+		current_color_number = tonumber(buffer[y][x], 16)
+		cache_row[x] = current_color_number
 	end
 	return bit_band(bit_rshift(current_color_number, 16), 0xff),
 		bit_band(bit_rshift(current_color_number, 8), 0xff),
@@ -309,12 +316,12 @@ local function validate_matrix(matrix, valid_sizes)
 end
 
 local function read_buffer(meta, bufnum)
-	local buffer = minetest.deserialize(meta:get_string("buffer" .. bufnum))
+	local buffer = core.deserialize(meta:get_string("buffer" .. bufnum))
 	return type(buffer) == "table" and buffer or nil
 end
 
 local function write_buffer(meta, bufnum, buffer)
-	meta:set_string("buffer" .. bufnum, minetest.serialize(buffer))
+	meta:set_string("buffer" .. bufnum, core.serialize(buffer))
 end
 
 local function run_shader(env, buffer, new_buffer, f)
@@ -349,7 +356,7 @@ end
 
 -- Defining functions in functions is bad in luaJIT so im avoiding it
 local hook = function()
-	debug.sethook()
+	debug.sethook() -- flint: allow(incorrect_standard_library_use)
 	error("Code ran for too many instructions.", 2)
 end
 
@@ -357,7 +364,7 @@ local unlimited_run_shader = run_shader
 run_shader = function(env, buffer, new_buffer, f)
 	debug.sethook(hook, "", MAX_SHADER_INSTRUCTIONS)
 	local ok, errmsg = pcall(unlimited_run_shader, env, buffer, new_buffer, f)
-	debug.sethook()
+	debug.sethook() -- flint: allow(incorrect_standard_library_use)
 	if not ok then error(errmsg) end
 end
 
@@ -416,7 +423,7 @@ local function bilinear_interpolation(buffer, cache, x, y)
 	local x2, y2 = math.ceil(x), math.ceil(y)
 	if not (buffer[y2] and buffer[y1]) then return end
 	if x1 <= 0 or y1 <= 0 then return end
-	if x1 == x2 and y1 == y2 then return buffer[y1][y2] end
+	if x1 == x2 and y1 == y2 then return buffer[y1][x1] end
 
 	local q11, q12, q21, q22 =
 		buffer[y1][x1], --
@@ -430,8 +437,8 @@ local function bilinear_interpolation(buffer, cache, x, y)
 
 	-- i don't want tables as i fear the performance of them might be horrible
 	local q11_r, q11_g, q11_b = unpack_color_with_cache(cache, buffer, x1, y1)
-	local q12_r, q12_g, q12_b = unpack_color_with_cache(cache, buffer, x2, y1)
-	local q21_r, q21_g, q21_b = unpack_color_with_cache(cache, buffer, x1, y2)
+	local q12_r, q12_g, q12_b = unpack_color_with_cache(cache, buffer, x1, y2)
+	local q21_r, q21_g, q21_b = unpack_color_with_cache(cache, buffer, x2, y1)
 	local q22_r, q22_g, q22_b = unpack_color_with_cache(cache, buffer, x2, y2)
 
 	local red, green, blue
@@ -477,7 +484,7 @@ local function bilinear_interpolation(buffer, cache, x, y)
 	return string.format("%02X%02X%02X", red, green, blue)
 end
 
-local function nearest_neighbor(buffer, cache, x, y)
+local function nearest_neighbor(buffer, _cache, x, y)
 	local round_x, round_y = math.round(x), math.round(y)
 	if round_x <= 0 or round_y <= 0 then return end -- for JIT
 	if buffer[round_y] then return buffer[round_y][round_x] end
@@ -523,7 +530,8 @@ local function runcommand(pos, meta, command)
 
 		if not x1 then return end
 
-		local tempbuf, dstx, dsty = {}
+		local tempbuf = {}
+		local dstx, dsty
 		for y = y1, y2 do
 			dsty = y - y1 + 1
 			tempbuf[dsty] = {}
@@ -762,8 +770,10 @@ local function runcommand(pos, meta, command)
 		-- (mod security disallows bytecode)
 		if command.code:byte(1) == 27 then return false, "No bytecode" end
 
-		if command.code:find('"', 1, true) or command.code:find("%[=*%[") then
+		if command.code:find('"', 1, true) or command.code:find("'", 1, true) or command.code:find("%[=*%[") then
 			return false, "Cannot create strings in shader code"
+		elseif command.code:find("..", 1, true) then
+			return false, "Cannot concatenate strings in shader code"
 		end
 
 		local ok, f, errmsg
@@ -898,11 +908,10 @@ local function runcommand(pos, meta, command)
 		if type(center_x) ~= "number" then return end
 
 		local changed_buffer = {} -- not a buffer as it doesnt have xsize, ysize
-		local cache = {}
+		local cache = {} -- rows are created lazily, sampled pixels can be outside of y1..y2
 
 		for y = y1, y2 do
 			changed_buffer[y] = {}
-			cache[y] = {}
 		end
 
 		for y = y1, y2 do
@@ -925,7 +934,7 @@ local function runcommand(pos, meta, command)
 		--- layer
 		for y = 1, buffer.ysize do
 			for x = 1, buffer.xsize do
-				buffer[y][x] = changed_buffer[y][x] or buffer[y][x]
+				buffer[y][x] = changed_buffer[y] and changed_buffer[y][x] or buffer[y][x]
 			end
 		end
 
@@ -933,13 +942,13 @@ local function runcommand(pos, meta, command)
 	end
 end
 
-minetest.register_node("digistuff:gpu", {
-	description = "Digilines 2D Graphics Processor",
+core.register_node("digistuff:gpu", {
+	description = S("Digilines 2D Graphics Processor"),
 	groups = { cracky = 3, not_blocking_trains = 1, heatsinkable = 1 },
 	is_ground_content = false,
 	on_construct = function(pos)
-		local meta = minetest.get_meta(pos)
-		meta:set_string("formspec", "field[channel;Channel;${channel}")
+		local meta = core.get_meta(pos)
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	tiles = {
 		"digistuff_gpu_top.png",
@@ -968,25 +977,25 @@ minetest.register_node("digistuff:gpu", {
 	},
 	paramtype = "light",
 	sunlight_propagates = true,
-	on_receive_fields = function(pos, formname, fields, sender)
+	on_receive_fields = function(pos, _formname, fields, sender)
 		-- Below link to lua_api.md says: not to check formname
 		-- https://github.com/minetest/minetest/blob/2efd0996e61fe82a4922224fa8c039116281d345/doc/lua_api.md?plain=1#L9674
 		if not fields.channel then return end
 
 		local name = sender:get_player_name()
-		if minetest.is_protected(pos, name) and not minetest.check_player_privs(name, { protection_bypass = true }) then
-			minetest.record_protection_violation(pos, name)
+		if core.is_protected(pos, name) and not core.check_player_privs(name, { protection_bypass = true }) then
+			core.record_protection_violation(pos, name)
 			return
 		end
 
-		local meta = minetest.get_meta(pos)
+		local meta = core.get_meta(pos)
 		meta:set_string("channel", fields.channel)
 	end,
 	digiline = {
 		receptor = {},
 		effector = {
-			action = function(pos, node, channel, msg)
-				local meta = minetest.get_meta(pos)
+			action = function(pos, _node, channel, msg)
+				local meta = core.get_meta(pos)
 				if meta:get_string("channel") ~= channel or type(msg) ~= "table" then return end
 
 				if type(msg[1]) == "table" then
@@ -1007,7 +1016,7 @@ minetest.register_node("digistuff:gpu", {
 	},
 })
 
-minetest.register_craft({
+core.register_craft({
 	output = "digistuff:gpu",
 	recipe = {
 		{ "", "default:steel_ingot", "" },

@@ -1,4 +1,3 @@
-
 local FR2D = -180 / math.pi
 
 local S, FS = digistuff.S, digistuff.FS
@@ -6,15 +5,15 @@ local sFreeToMove = S("You are now free to move.")
 local sReady = S("Digilines Game Controller Ready\n(right-click to use)")
 
 local digiline_rules = {
-	{ x =  1, y =  0, z =  0 },
-	{ x = -1, y =  0, z =  0 },
-	{ x =  0, y =  0, z =  1 },
-	{ x =  0, y =  0, z = -1 },
-	{ x =  0, y = -1, z =  0 },
-	{ x =  1, y = -1, z =  0 },
-	{ x = -1, y = -1, z =  0 },
-	{ x =  0, y = -1, z =  1 },
-	{ x =  0, y = -1, z = -1 },
+	{ x = 1, y = 0, z = 0 },
+	{ x = -1, y = 0, z = 0 },
+	{ x = 0, y = 0, z = 1 },
+	{ x = 0, y = 0, z = -1 },
+	{ x = 0, y = -1, z = 0 },
+	{ x = 1, y = -1, z = 0 },
+	{ x = -1, y = -1, z = 0 },
+	{ x = 0, y = -1, z = 1 },
+	{ x = 0, y = -1, z = -1 },
 }
 
 -- Cache of players trapped to game controllers
@@ -35,9 +34,7 @@ local function removeEntity(pos)
 	local l_ent
 	for _, ent in ipairs(entitiesNearby) do
 		l_ent = ent:get_luaentity()
-		if l_ent and l_ent.name == "digistuff:controller_entity" then
-			ent:remove()
-		end
+		if l_ent and l_ent.name == "digistuff:controller_entity" then ent:remove() end
 	end
 end
 
@@ -60,8 +57,7 @@ local function release_player(pos)
 	meta:set_string("infotext", sReady)
 	last_seen_inputs[name] = nil
 	players_on_controller[hash] = nil
-	digilines.receptor_send(pos, digiline_rules,
-		meta:get_string("channel"), "player_left")
+	digilines.receptor_send(pos, digiline_rules, meta:get_string("channel"), "player_left")
 end
 
 local function process_inputs(pos)
@@ -116,8 +112,7 @@ local function process_inputs(pos)
 		end
 
 		-- Update direction player is looking.
-		player:set_attach(entity, bone, position,
-			vector.new(0, inputs.yaw * FR2D, 0))
+		player:set_attach(entity, bone, position, vector.new(0, inputs.yaw * FR2D, 0))
 	end
 end
 
@@ -127,13 +122,12 @@ local function trap_player(pos, player)
 	local name = player:get_player_name()
 	players_on_controller[hash] = name
 	local entity = core.add_entity(pos, "digistuff:controller_entity")
-	player:set_attach(entity, "", vector.zero(),
-		vector.new(0, player:get_look_horizontal() * FR2D, 0))
-	core.chat_send_player(name,
-		S("You are now using a digilines game controller. " ..
-		"Right-click the controller again to be released."))
-	core.get_meta(pos):set_string("infotext",
-		S("Digilines Game Controller\nIn use by: @1", name))
+	player:set_attach(entity, "", vector.zero(), vector.new(0, player:get_look_horizontal() * FR2D, 0))
+	core.chat_send_player(
+		name,
+		S("You are now using a digilines game controller. Right-click the controller again to be released.")
+	)
+	core.get_meta(pos):set_string("infotext", S("Digilines Game Controller\nIn use by: @1", name))
 	process_inputs(pos)
 end
 
@@ -145,8 +139,7 @@ local function toggle_trap_player(pos, player)
 		release_player(pos)
 	elseif old_name then
 		-- In use by another player -> refuse
-		core.chat_send_player(new_name,
-			S("Controller is already occupied by @1", old_name))
+		core.chat_send_player(new_name, S("Controller is already occupied by @1", old_name))
 	else
 		-- Not in use -> trap
 		trap_player(pos, player)
@@ -178,14 +171,11 @@ core.register_node("digistuff:controller", {
 	is_ground_content = false,
 	on_construct = function(pos)
 		local meta = core.get_meta(pos)
-		meta:set_string("formspec",
-			"field[channel;" .. FS("Channel") .. ";${channel}")
+		meta:set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
-	on_receive_fields = function(pos, formname, fields, sender)
+	on_receive_fields = function(pos, _formname, fields, sender)
 		local name = sender:get_player_name()
-		if core.is_protected(pos, name)
-			and not core.check_player_privs(name, { protection_bypass = true })
-		then
+		if core.is_protected(pos, name) and not core.check_player_privs(name, { protection_bypass = true }) then
 			core.record_protection_violation(pos, name)
 			return
 		end
@@ -206,7 +196,7 @@ core.register_node("digistuff:controller", {
 })
 
 core.register_node("digistuff:controller_programmed", {
-	description = "Digilines Game Controller (programmed state - you hacker you!)",
+	description = S("Digilines Game Controller (programmed state - you hacker you!)"),
 	drop = "digistuff:controller",
 	tiles = {
 		"digistuff_controller_top.png",
@@ -224,9 +214,7 @@ core.register_node("digistuff:controller_programmed", {
 	groups = { cracky = 1, not_in_creative_inventory = 1 },
 	is_ground_content = false,
 	on_rightclick = function(pos, _, clicker)
-		if clicker and clicker:get_player_name() then
-			toggle_trap_player(pos, clicker)
-		end
+		if clicker and clicker:get_player_name() then toggle_trap_player(pos, clicker) end
 	end,
 	can_dig = function(pos)
 		-- Prevent digging of occupied controllers.
@@ -268,15 +256,13 @@ core.register_node("digistuff:controller_programmed", {
 			rules = digiline_rules,
 		},
 		effector = {
-			action = function(pos, node, channel, msg)
+			action = function(pos, _node, channel, msg)
 				local set_channel = core.get_meta(pos):get_string("channel")
 				if channel ~= set_channel then return end
 
 				if msg == "release" then
 					local hash = core.hash_node_position(pos)
-					if players_on_controller[hash] then
-						release_player(pos)
-					end
+					if players_on_controller[hash] then release_player(pos) end
 				end
 			end,
 		},
@@ -288,7 +274,7 @@ core.register_entity("digistuff:controller_entity", {
 		visual = "sprite",
 		pointable = false,
 		collisionbox = { 0, 0, 0, 0, 0, 0 },
-		textures = { "digistuff_transparent.png" },
+		textures = { "blank.png" },
 	},
 	_is_gamecontroller = true,
 })
@@ -314,8 +300,7 @@ core.register_lbm({
 	action = function(pos)
 		if not players_on_controller[core.hash_node_position(pos)] then
 			local meta = core.get_meta(pos)
-			digilines.receptor_send(pos, digiline_rules,
-				meta:get_string("channel"), "player_left")
+			digilines.receptor_send(pos, digiline_rules, meta:get_string("channel"), "player_left")
 			meta:set_string("infotext", sReady)
 		end
 	end,

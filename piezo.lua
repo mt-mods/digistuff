@@ -1,31 +1,33 @@
+local S, FS = digistuff.S, digistuff.FS
+
 digistuff.sounds_playing = {}
 
 local function stop_sounds(pos_hash)
 	if digistuff.sounds_playing[pos_hash] then
-		minetest.sound_stop(digistuff.sounds_playing[pos_hash])
+		core.sound_stop(digistuff.sounds_playing[pos_hash])
 		digistuff.sounds_playing[pos_hash] = nil
 	end
 end
 
 local function play_sound(pos, pos_hash, sound, loop)
 	stop_sounds(pos_hash)
-	local params = {pos = pos, gain = 0.2, max_hear_distance = 16, loop = loop}
+	local params = { pos = pos, gain = 0.2, max_hear_distance = 16, loop = loop }
 	if loop then
-		digistuff.sounds_playing[pos_hash] = minetest.sound_play(sound, params)
+		digistuff.sounds_playing[pos_hash] = core.sound_play(sound, params)
 	else
-		minetest.sound_play(sound, params)
+		core.sound_play(sound, params)
 	end
 end
 
-minetest.register_node("digistuff:piezo", {
-	description = "Digilines Piezoelectric Beeper",
-	groups = {cracky = 3},
+core.register_node("digistuff:piezo", {
+	description = S("Digilines Piezoelectric Beeper"),
+	groups = { cracky = 3 },
 	is_ground_content = false,
 	on_construct = function(pos)
-		minetest.get_meta(pos):set_string("formspec", "field[channel;Channel;${channel}")
+		core.get_meta(pos):set_string("formspec", "field[channel;" .. FS("Channel") .. ";${channel}")
 	end,
 	on_destruct = function(pos)
-		stop_sounds(minetest.hash_node_position(pos))
+		stop_sounds(core.hash_node_position(pos))
 	end,
 	_digistuff_channelcopier_fieldname = "channel",
 	tiles = {
@@ -34,21 +36,19 @@ minetest.register_node("digistuff:piezo", {
 		"digistuff_piezo_sides.png",
 		"digistuff_piezo_sides.png",
 		"digistuff_piezo_sides.png",
-		"digistuff_piezo_sides.png"
+		"digistuff_piezo_sides.png",
 	},
-	on_receive_fields = function(pos, formname, fields, sender)
-		if minetest.is_protected(pos, sender:get_player_name()) then return end
-		if fields.channel then
-			minetest.get_meta(pos):set_string("channel", fields.channel)
-		end
+	on_receive_fields = function(pos, _formname, fields, sender)
+		if core.is_protected(pos, sender:get_player_name()) then return end
+		if fields.channel then core.get_meta(pos):set_string("channel", fields.channel) end
 	end,
 	digiline = {
 		receptor = {},
 		effector = {
-			action = function(pos, node, channel, msg)
-				local setchan = minetest.get_meta(pos):get_string("channel")
+			action = function(pos, _node, channel, msg)
+				local setchan = core.get_meta(pos):get_string("channel")
 				if channel ~= setchan then return end
-				local pos_hash = minetest.hash_node_position(pos)
+				local pos_hash = core.hash_node_position(pos)
 				if msg == "shortbeep" then
 					play_sound(pos, pos_hash, "digistuff_piezo_short_single")
 				elseif msg == "longbeep" then
@@ -60,21 +60,19 @@ minetest.register_node("digistuff:piezo", {
 				elseif msg == "stop" then
 					stop_sounds(pos_hash)
 				end
-			end
-		}
-	}
+			end,
+		},
+	},
 })
 
 local crystal = "quartz:quartz_crystal_piece"
 
-if not minetest.get_modpath("quartz") then
-	crystal = "default:mese_crystal_fragment"
-end
+if not core.get_modpath("quartz") then crystal = "default:mese_crystal_fragment" end
 
-minetest.register_craft({
+core.register_craft({
 	output = "digistuff:piezo",
 	recipe = {
-		{crystal,"basic_materials:steel_strip"},
-		{"digilines:wire_std_00000000","mesecons_luacontroller:luacontroller0000"},
+		{ crystal, "basic_materials:steel_strip" },
+		{ "digilines:wire_std_00000000", "mesecons_luacontroller:luacontroller0000" },
 	},
 })
