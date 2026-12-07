@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: digistuff\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-28 22:02-0500\n"
-"PO-Revision-Date: 2026-12-07 03:32+0000\n"
+"PO-Revision-Date: 2026-12-07 11:21+0000\n"
 "Last-Translator: Wuzzy <Wuzzy@disroot.org>\n"
 "Language-Team: German <https://translate.luanti.ch/projects/mt-mods/"
 "digistuff/de/>\n"
@@ -32,203 +32,213 @@ msgstr "Radius"
 
 #: camera.lua:11
 msgid "Distance"
-msgstr ""
+msgstr "Distanz"
 
 #: camera.lua:12 detector.lua:6 switches.lua:131 switches.lua:392
 msgid "Save"
-msgstr ""
+msgstr "Speichern"
 
 #: camera.lua:16 detector.lua:10
 msgid "Disable"
-msgstr ""
+msgstr "Deaktivieren"
 
 #: camera.lua:18 detector.lua:12
 msgid "Enable"
-msgstr ""
+msgstr "Aktivieren"
 
 #: camera.lua:65
 msgid "Digilines Camera"
-msgstr ""
+msgstr "Digilines-Kamera"
 
 #: cardreader.lua:19
 msgid "Blank Magnetic Card"
-msgstr ""
+msgstr "Leere Magnetkarte"
 
 #: cardreader.lua:32 cardreader.lua:52
 msgid "Ready to Read"
-msgstr ""
+msgstr "Bereit zum Lesen"
 
 #: cardreader.lua:35
 msgid "Magnetic Card (@1)"
-msgstr ""
+msgstr "Magnetkarte (@1)"
 
 #: cardreader.lua:45
 msgid "Digilines Magnetic Card Reader/Writer"
-msgstr ""
+msgstr "Digilines-Magnetkartenleser-/schreiber"
 
 #: cardreader.lua:92
 msgid "Ready to Write"
-msgstr ""
+msgstr "Bereit zum Schreiben"
 
 #: cardreader.lua:99
 msgid "no name"
-msgstr ""
+msgstr "kein Name"
 
 #: channelcopier.lua:4
 msgid "Digilines Channel Copier (sneak-click to copy, click to paste)"
 msgstr ""
+"Digilines-Kanalkopierer (Schleichklicken zum Kopieren, Klicken zum Einfügen)"
 
 #: channelcopier.lua:20
 msgid "Digilines Channel Copier, set to: \"@1\""
-msgstr ""
+msgstr "Digilineskanalkopierer, gesetzt auf: „@1“"
 
 #: channelcopier.lua:25
 msgid "Digilines channel copier set to \"@1\". Click another node to paste this channel there."
 msgstr ""
+"Digilineskanalkopierer gesetzt auf „@1“. Auf anderen Block klicken, um "
+"diesen Kanal dort einzufügen."
 
 #: channelcopier.lua:41
 msgid "Error:"
-msgstr ""
+msgstr "Fehler:"
 
 #: channelcopier.lua:43
 msgid "No channel has been set yet. Sneak-click to copy one."
 msgstr ""
+"Es wurde kein Kanal festgelegt. Schleichen und Klicken, um einen zu kopieren."
 
 #: channelcopier.lua:55
 msgid "Channel of target node is already \"@1\"."
-msgstr ""
+msgstr "Kanal des Zielblocks ist bereits „@1“."
 
 #: channelcopier.lua:61
 msgid "Channel of target node changed from \"@1\" to \"@2\"."
-msgstr ""
+msgstr "Kanal des Zielblocks geändert von „@1“ zu „@2“."
 
 #: channelcopier.lua:70
 msgid "Channel of target node set to \"@1\"."
-msgstr ""
+msgstr "Kanal des Zielblocks auf „@1“ gesetzt."
 
 #: conductors.lua:61
 msgid "Digimese"
-msgstr ""
+msgstr "Digimese"
 
 #: conductors.lua:83
 msgid "Digilines Junction Box"
-msgstr ""
+msgstr "Digilines-Kreuzungsbox"
 
 #: conductors.lua:127
 msgid "Digilines Receiver (you hacker you!)"
-msgstr ""
+msgstr "Digilines-Empfänger (Sie Hacker!)"
 
 #: conductors.lua:197
 msgid "Vertical Digiline Intermediate Connection"
-msgstr ""
+msgstr "Vertikale Digilines-Zwischenverbindung"
 
 #: conductors.lua:234
 msgid "Vertical Digiline"
-msgstr ""
+msgstr "Vertikale Digiline"
 
 #: conductors.lua:271
 msgid "Vertical Digiline (middle - you hacker you!)"
-msgstr ""
+msgstr "Vertikale Digiline (Mitte – Sie Hacker!)"
 
 #: conductors.lua:299
 msgid "Vertical Digiline (top - you hacker you!)"
-msgstr ""
+msgstr "Vertikale Digiline (oben – Sie Hacker!)"
 
 #: conductors.lua:329
 msgid "Insulated Digiline (straight)"
-msgstr ""
+msgstr "Isolierte Digiline (gerade)"
 
 #: conductors.lua:374
 msgid "Insulated Digiline (T junction)"
-msgstr ""
+msgstr "Isolierte Digiline (Gabelung)"
 
 #: conductors.lua:421
 msgid "Insulated Digiline (corner)"
-msgstr ""
+msgstr "Isolierte Digiline (Ecke)"
 
 #: conductors.lua:467
 msgid "Insulated Digiline (four-way junction)"
-msgstr ""
+msgstr "Isolierte Digiline (Viererkreuzung)"
 
 #: controller.lua:4
 msgid "You are now free to move."
-msgstr ""
+msgstr "Sie können sich jetzt frei bewegen."
 
 #: controller.lua:5
 msgid ""
 "Digilines Game Controller Ready\n"
 "(right-click to use)"
 msgstr ""
+"Digilines-Spielcontroller bereit\n"
+"(Rechtsklick zum Benutzen)"
 
 #: controller.lua:128
 msgid "You are now using a digilines game controller. Right-click the controller again to be released."
 msgstr ""
+"Sie benutzen jetzt einen Digilines-Spielcontroller. Erneuter Rechtsklick auf "
+"den Controller, um freigelassen zu werden."
 
 #: controller.lua:130
 msgid ""
 "Digilines Game Controller\n"
 "In use by: @1"
 msgstr ""
+"Digilines-Spielcontroller\n"
+"Benutzt von: @1"
 
 #: controller.lua:142
 msgid "Controller is already occupied by @1"
-msgstr ""
+msgstr "Controller ist bereits von @1 belegt"
 
 #: controller.lua:150
 msgid "Digilines Game Controller"
-msgstr ""
+msgstr "Digilines-Spielcontroller"
 
 #: controller.lua:199
 msgid "Digilines Game Controller (programmed state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Spielcontroller (programmierter Zustand – Sie Hacker!)"
 
 #: detector.lua:40
 msgid "Digilines Player Detector"
-msgstr ""
+msgstr "Digilines-Spielerdetektor"
 
 #: gpu.lua:946
 msgid "Digilines 2D Graphics Processor"
-msgstr ""
+msgstr "Digilines-2-D-Grafikprozessor"
 
 #: ioexpander.lua:125
 msgid "Digilines I/O Expander"
-msgstr ""
+msgstr "Digilines-E-/A-Erweiterer"
 
 #: ioexpander.lua:126
 msgid "Digilines I/O Expander (on state @1 - you hacker you!)"
-msgstr ""
+msgstr "Diglines-E-/A-Erweiterer (im Zustand @1 – Sie Hacker!)"
 
 #: light.lua:16
 msgid "Digilines Dimmable Light (on state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Dimmlicht (Zustand ein – Sie Hacker!)"
 
 #: light.lua:17
 msgid "Digilines Dimmable Light"
-msgstr ""
+msgstr "Digilines-Dimmlicht"
 
 #: memory.lua:4
 msgid "Digilines 128Kbit SRAM"
-msgstr ""
+msgstr "Digilines-128-Kbit-SRAM"
 
 #: memory.lua:81
 msgid "Digilines 128Kbit EEPROM"
-msgstr ""
+msgstr "Digilines-128-Kbit-EEPROM"
 
 #: memory.lua:116
 msgid "Digilines 128KBit EEPROM (with data)"
-msgstr ""
+msgstr "Digilines-128KBit-EEPROM (mit Daten)"
 
 #: movestone.lua:78
 msgid "Digilines Movestone"
-msgstr ""
+msgstr "Digilines-Schiebestein"
 
 #: nic.lua:5
 msgid "Digilines NIC"
-msgstr ""
+msgstr "Digilines-NIC"
 
 #: noteblock.lua:15
 msgid "Digilines Noteblock"
-msgstr ""
+msgstr "Digilines-Notenblock"
 
 #: panel.lua:17
 msgid "Set"
@@ -236,135 +246,143 @@ msgstr "Setzen"
 
 #: panel.lua:41 panel.lua:138
 msgid "Channel has been set. Waiting for data..."
-msgstr ""
+msgstr "Kanal wurde gesetzt. Warte auf Daten …"
 
 #: panel.lua:45
 msgid "You are not authorized to change the channel of this panel."
-msgstr ""
+msgstr "Sie dürfen den Kanal dieses Panels nicht ändern."
 
 #: panel.lua:52 panel.lua:59 panel.lua:66 panel.lua:73 panel.lua:80
 #: panel.lua:87
 msgid "You are not authorized to use this panel."
-msgstr ""
+msgstr "Sie dürfen dieses Panel nicht benutzen."
 
 #: panel.lua:94
 msgid "This panel has been locked. Access will now be controlled according to area protection."
 msgstr ""
+"Dieses Panel wurde gesperrt. Der Zugriff wird jetzt anhand des "
+"Gebietsschutzes gehandhabt."
 
 #: panel.lua:99
 msgid "You are not authorized to lock this panel."
-msgstr ""
+msgstr "Sie dürfen dieses Panel nicht sperren."
 
 #: panel.lua:107
 msgid "This panel has been unlocked. It can now be used (but not locked or have the channel changed) by anyone."
 msgstr ""
+"Dieses Panel wurde entsperrt. Es kann jetzt von allen benutzt werden (aber "
+"Sperren und Kanaländerungen sind nicht für alle möglich)."
 
 #: panel.lua:113
 msgid "You are not authorized to unlock this panel."
-msgstr ""
+msgstr "Sie dürfen dieses Panel nicht entsperren."
 
 #: panel.lua:119
 msgid "Digilines Control Panel"
-msgstr ""
+msgstr "Digilines-Steuerungspanel"
 
 #: panel.lua:123
 msgid "Please set a channel."
-msgstr ""
+msgstr "Bitte Kanal festlegen."
 
 #: piezo.lua:23
 msgid "Digilines Piezoelectric Beeper"
-msgstr ""
+msgstr "Digilines-Piezoelektrikpiepser"
 
 #: piston.lua:46
 msgid "Digilines Piston"
-msgstr ""
+msgstr "Diegilines-Kolben"
 
 #: piston.lua:96
 msgid "Digilines Piston Extended (you hacker you!)"
-msgstr ""
+msgstr "Digilines-Kolben erweitert (Sie Hacker!)"
 
 #: piston.lua:170
 msgid "Digilines Piston Pusher (you hacker you!)"
-msgstr ""
+msgstr "Digilines-Kolbenschieber (Sie Hacker!)"
 
 #: sillystuff.lua:21
 msgid "Heatsink (decorative)"
-msgstr ""
+msgstr "Kühlkörper (dekorativ)"
 
 #: sillystuff.lua:61
 msgid "Heatsink (decorative, placed on IC - you hacker you!)"
-msgstr ""
+msgstr "Kühlkörper (dekorativ, auf IC platziert – Sie Hacker!)"
 
 #: switches.lua:4
 msgid ""
 "Current setting: @1\n"
 "Left-click to turn down or right-click to turn up"
 msgstr ""
+"Aktuelle Einstellung: @1\n"
+"Linksklick zum runterdrehen oder rechtsklick zum raufdrehen"
 
 #: switches.lua:121
 msgid "Digilines Button"
-msgstr ""
+msgstr "Digilines-Knopf"
 
 #: switches.lua:128
 msgid "Message"
-msgstr ""
+msgstr "Mitteilung"
 
 #: switches.lua:129 switches.lua:391
 msgid "Protected"
-msgstr ""
+msgstr "Geschützt"
 
 #: switches.lua:130
 msgid "Manual Light Control"
-msgstr ""
+msgstr "Manuelle Lichtsteuerung"
 
 #: switches.lua:145 switches.lua:420
 msgid "Please set a channel!"
-msgstr ""
+msgstr "Bitte Kanal festlegen!"
 
 #: switches.lua:197
 msgid "Digilines Button (off state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Knopf (Zustand aus – Sie Hacker!)"
 
 #: switches.lua:244
 msgid "Digilines Button (off, pushed state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Knopf (aus, gedrückter Zustand – Sie Hacker!)"
 
 #: switches.lua:293
 msgid "Digilines Button (on state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Knopf (Zustand ein – Sie Hacker!)"
 
 #: switches.lua:341
 msgid "Digilines Button (on, pushed state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Knopf (ein, gedrückter Zustand – Sie Hacker!)"
 
 #: switches.lua:380
 msgid "Digilines Wall Knob"
-msgstr ""
+msgstr "Digilines-Wandknauf"
 
 #: switches.lua:389
 msgid "Minimum"
-msgstr ""
+msgstr "Minimum"
 
 #: switches.lua:390
 msgid "Maximum"
-msgstr ""
+msgstr "Maximum"
 
 #: switches.lua:416
 msgid "Minimum and maximum must both be numbers, and maximum must be greater than minimum"
 msgstr ""
+"Minimum und Maximum müssen Zahlen sein, und das Maximum muss größer als das "
+"Minimum sein"
 
 #: switches.lua:455
 msgid "Digilines Wall Knob (configured state - you hacker you!)"
-msgstr ""
+msgstr "Digilines-Wandknauf (konfigurierter Zustand – Sie Hacker!)"
 
 #: timer.lua:4
 msgid "Digilines Timer"
-msgstr ""
+msgstr "Digilines-Timer"
 
 #: touchscreen.lua:175
 msgid "You are not authorized to use this screen."
-msgstr ""
+msgstr "Sie dürfen nicht diesen Bildschirm benutzen."
 
 #: touchscreen.lua:190
 msgid "Digilines Touchscreen"
-msgstr ""
+msgstr "Digilines-Touchscreen"
